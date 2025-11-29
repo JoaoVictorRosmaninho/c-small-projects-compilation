@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "libft.h": "c",
+        "linked.h": "c",
+        "ft_printf.h": "c",
+        "vector.h": "c",
+        "stdio.h": "c",
+        "text-db.h": "c",
+        "ft_map.h": "c",
+        "test_framework.h": "c"
+    }
+}
