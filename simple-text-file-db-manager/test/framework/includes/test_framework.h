@@ -36,6 +36,22 @@ int test_run_single(char* filename);
                 test_success(__FILE__, __LINE__, #condition " OK"); \
         } while(0);
 
+
+#   define ASSERT_FALSE(condition) \
+        ASSERT_TRUE(!(condition))
+
+#   define ASSERT_NULL(pointer) \
+        do { ((ptr) != null)  ? test_fail(__FILE__, __LINE__, #pointer " is not NULL") : (test_success(__FILE__, __LINE__, #pointer " OK")); } while(0)
+
+#   define ASSERT_NOT_NULL(pointer) \
+         do { ((ptr) == null)  ? test_fail(__FILE__, __LINE__, #pointer " is not NULL") : (test_success(__FILE__, __LINE__, #pointer " OK")); } while(0)
+
+#   define ASSERT_EQUAL_INT(expected, actual) \
+        do { ((expected) != (actual))  ? test_fail(__FILE__, __LINE__, #actual " is not EQUAL to" #expected) : (test_success(__FILE__, __LINE__, #actual " is EQUAL to" #expected)); } while(0)
+
+#   define ASSERT_EQUAL_STR(expected, actual) \
+        do { ( strcmp(expected, actual) != 0) ? test_fail(__FILE__, __LINE__, #actual " is not EQUAL to" #expected) : (test_success(__FILE__, __LINE__, #actual " is EQUAL to" #expected)); } while(0)
+
 /* Test Definition Macro
     That macro will expand in a 
         1 => forward declaration
